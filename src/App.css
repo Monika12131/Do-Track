@@ -1,0 +1,154 @@
+@keyframes task-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.task-card {
+  animation: task-enter 280ms ease-out both;
+}
+
+@keyframes mainpage-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes star-drift {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 160px 220px, -180px 140px;
+  }
+}
+
+@keyframes preview-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--card-rotate, 0deg));
+  }
+  50% {
+    transform: translateY(-12px) rotate(var(--card-rotate, 0deg));
+  }
+}
+
+.main-hero {
+  border-radius: 0 0 34px 34px;
+}
+
+.main-hero-nav,
+.hero-copy,
+.hero-preview {
+  animation: mainpage-rise 620ms ease-out both;
+}
+
+.hero-preview {
+  animation-delay: 120ms;
+}
+
+.stars-layer {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(137, 149, 255, 0.5) 1px, transparent 1.5px);
+  background-position: 0 0, 80px 60px;
+  background-size: 120px 140px, 180px 220px;
+  opacity: 0.34;
+  animation: star-drift 22s linear infinite;
+}
+
+.hero-button {
+  display: inline-flex;
+  min-height: 58px;
+  min-width: 172px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  padding: 0 1.5rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1;
+  transition: transform 280ms ease, border-color 280ms ease, background 280ms ease, box-shadow 280ms ease;
+}
+
+.hero-button-primary {
+  background: linear-gradient(135deg, #7382ff, #5a66df);
+  box-shadow: 0 18px 46px rgba(102, 116, 246, 0.34);
+  color: white;
+}
+
+.hero-button-secondary {
+  border: 1px solid rgba(137, 149, 255, 0.72);
+  background: rgba(255, 255, 255, 0.025);
+  color: white;
+}
+
+.hero-button:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.hero-button-primary:hover {
+  box-shadow: 0 24px 62px rgba(102, 116, 246, 0.46);
+}
+
+.hero-button-secondary:hover {
+  border-color: rgba(184, 137, 255, 0.95);
+  background: rgba(137, 149, 255, 0.12);
+  box-shadow: 0 18px 48px rgba(137, 149, 255, 0.2);
+}
+
+.dashboard-card {
+  --card-rotate: 0deg;
+  min-height: 230px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 24px;
+  background:
+    linear-gradient(180deg, rgba(137, 149, 255, 0.14), rgba(255, 255, 255, 0.035)),
+    rgba(8, 9, 18, 0.82);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.58);
+  padding: 1.5rem;
+  transform: rotate(var(--card-rotate));
+  transition: transform 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+  animation: preview-float 6s ease-in-out infinite;
+}
+
+.dashboard-card:hover {
+  border-color: rgba(137, 149, 255, 0.7);
+  box-shadow: 0 32px 84px rgba(102, 116, 246, 0.22);
+  transform: translateY(-6px) rotate(var(--card-rotate, 0deg));
+}
+
+.dashboard-card:first-child {
+  --card-rotate: -11deg;
+}
+
+.dashboard-card:last-child {
+  --card-rotate: 10deg;
+  animation-delay: 900ms;
+}
+
+.dashboard-card-main {
+  min-height: 310px;
+  animation-delay: 400ms;
+}
+
+@media (max-width: 640px) {
+  .main-hero {
+    border-radius: 0 0 24px 24px;
+  }
+
+  .hero-button {
+    width: 100%;
+  }
+}
